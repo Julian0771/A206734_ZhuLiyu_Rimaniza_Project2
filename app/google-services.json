@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "234382347102",
+    "project_id": "siramiq-a206734-27c3e",
+    "storage_bucket": "siramiq-a206734-27c3e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:234382347102:android:b1a8ccb36e3727e58d1dcf",
+        "android_client_info": {
+          "package_name": "com.a206734.siramiq"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDDX737YKJmpcnKr9eY1gL0VTlKJ7CapC0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

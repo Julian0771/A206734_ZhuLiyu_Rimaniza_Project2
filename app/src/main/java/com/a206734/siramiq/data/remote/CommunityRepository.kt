@@ -2,6 +2,7 @@ package com.a206734.siramiq.data.remote
 
 import android.content.Context
 import com.google.firebase.FirebaseApp
+import com.google.firebase.firestore.Exclude
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
 import kotlinx.coroutines.channels.awaitClose
@@ -45,9 +46,18 @@ data class CommunityPost(
     val longitude: Double? = null,
     val createdAt: Long = 0L
 ) {
+    // ⚠️ 这三个是「算出来的」，不是存储字段。
+    //    Firestore 的 POJO 映射按 getter 序列化，不加 @get:Exclude 就会把
+    //    litresText / coordsText / isLeak 一起写进文档 —— 老文档读回来时
+    //    又会因为类里没有对应 setter 刷 "No setter/field" 警告。
+    @get:Exclude
     val isLeak: Boolean get() = kind == KIND_LEAK
+
+    @get:Exclude
     val litresText: String
         get() = String.format(java.util.Locale.US, "%.2f L", millilitres / 1000.0)
+
+    @get:Exclude
     val coordsText: String
         get() = if (latitude != null && longitude != null) {
             String.format(java.util.Locale.US, "%.4f, %.4f", latitude, longitude)
@@ -111,3 +121,4 @@ class CommunityRepository(private val context: Context) {
         const val COLLECTION = "community_posts"
     }
 }
+

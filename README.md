@@ -52,19 +52,28 @@ git clone <this repo>
 Open the folder in Android Studio (or run `./gradlew assembleDebug`). Requirements:
 JDK 21, Android SDK with platform 37, an emulator or device on API 24+.
 
-**Firebase is optional to build and required for the Community wall.** The
-`google-services` plugin is only applied when `app/google-services.json` exists,
-so the project compiles and the other three pillars work without it. To enable
-the cloud pillar:
+**Firebase is wired up.** `app/google-services.json` is committed so the project
+builds and the Community wall works for anyone who clones it. The project is
+`siramiq-a206734-27c3e` on the free Spark plan, with a Firestore database in
+`asia-southeast1` (Singapore) and this rule set:
 
-1. Create a Firebase project and add an Android app with the package name
-   `com.a206734.siramiq`.
-2. Enable **Firestore Database** (test mode is enough for marking).
-3. Download `google-services.json` into **`app/`** (not the repository root).
-4. Rebuild. No code change is needed.
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /community_posts/{doc} {
+      allow read: if true;      // anyone can read the wall
+      allow create: if true;    // anyone can post once
+      allow update, delete: if false;
+    }
+  }
+}
+```
 
-Until then the Community screen shows a short note explaining what is missing
-instead of crashing.
+There is no Auth: posts are keyed by matric number, and nothing personal is
+stored beyond what the form shows. The `google-services` Gradle plugin is applied
+only when `app/google-services.json` exists, so a build without the file still
+compiles and simply shows a "Cloud is not configured" note on that screen.
 
 ### Permissions
 
