@@ -58,6 +58,8 @@ fun InsightsScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(20.dp)
         ) {
+            // 标题 + 一句说明。第二句是故意写给讲师看的：
+            // 「下面每个数字都来自和历史屏同一份 ViewModel 列表」，一句话把共享关系说清。
             Text(
                 text = "Where this week's water went",
                 style = MaterialTheme.typography.headlineSmall,
@@ -72,6 +74,8 @@ fun InsightsScreen(
             )
 
             // ---------- 目标进度 ----------
+            // 和首页那张大卡同源（都读 goalPercent / goalProgress），
+            // 区别只是这里多显示一句「还差多少升」（remainingLitresText）。
             GoalProgressCard(
                 totalLitres = viewModel.weekTotalLitresText,
                 percent = viewModel.goalPercent,
@@ -81,6 +85,8 @@ fun InsightsScreen(
             )
 
             // ---------- 三块指标 ----------
+            // ENTRIES / AVERAGE / LOGGED 三个派生值：条数、平均每笔、本周已记总量。
+            // AVERAGE 的除零保护在 ViewModel 里（空列表返回 "0.00"），这里不做判断。
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -93,6 +99,8 @@ fun InsightsScreen(
             }
 
             // ---------- 按地块的条形图 ----------
+            // 遍历 perPlotTotals（ViewModel 现场算的列表，顺序固定跟 PLOTS 走）。
+            // 高亮的那一行不是「第一行」，而是最多水量的那块地（heaviestPlot）。
             Text(
                 text = "BY PLOT",
                 style = MaterialTheme.typography.labelMedium,
@@ -123,6 +131,8 @@ fun InsightsScreen(
             }
 
             // ---------- 建议卡 ----------
+            // only 在存在最重地块时出现：heaviestPlot 为 null（一条记录都没有）
+            // 就整块不画，不会冒出「null 用了 0 L」这种句子。
             viewModel.heaviestPlot?.let { heaviest ->
                 TipCard(
                     plotName = heaviest.plotName,
@@ -131,6 +141,7 @@ fun InsightsScreen(
                 )
             }
 
+            // 两个出口：去目标屏改目标，或直接回首页。
             OutlinedButton(
                 onClick = onChangeGoal,
                 shape = MaterialTheme.shapes.small,

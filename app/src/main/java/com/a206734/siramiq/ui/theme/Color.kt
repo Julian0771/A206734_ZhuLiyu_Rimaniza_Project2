@@ -8,13 +8,17 @@
 //    Export      : Jetpack Compose → material-theme.zip
 //    导出包原件    : E:\作业SEM5\TTTM2213_Lab3\theme-builder-export\material-theme.zip
 //
-//    The body of this file below the imports is the export, unchanged.
-//    Only the package name was edited so it fits this project.
+//    The colour values below are the export, unchanged. Only the package
+//    name was edited, and section headers were added so the six scheme
+//    blocks are easy to jump between.
 // ═══════════════════════════════════════════════════════════════
 
 package com.a206734.siramiq.ui.theme
 import androidx.compose.ui.graphics.Color
 
+// ───────────────────────────────────────────────────────────────
+//  ① 浅色 · 默认方案  LIGHT — the scheme SiramIQTheme actually uses
+// ───────────────────────────────────────────────────────────────
 val primaryLight = Color(0xFF216A4D)
 val onPrimaryLight = Color(0xFFFFFFFF)
 val primaryContainerLight = Color(0xFFA9F2CC)
@@ -51,6 +55,9 @@ val surfaceContainerLight = Color(0xFFEAEFE9)
 val surfaceContainerHighLight = Color(0xFFE4EAE4)
 val surfaceContainerHighestLight = Color(0xFFDEE4DE)
 
+// ───────────────────────────────────────────────────────────────
+//  ② 浅色 · 中对比度  LIGHT MEDIUM-CONTRAST（导出包附带，主题未启用）
+// ───────────────────────────────────────────────────────────────
 val primaryLightMediumContrast = Color(0xFF003F29)
 val onPrimaryLightMediumContrast = Color(0xFFFFFFFF)
 val primaryContainerLightMediumContrast = Color(0xFF337A5B)
@@ -87,6 +94,9 @@ val surfaceContainerLightMediumContrast = Color(0xFFE4EAE4)
 val surfaceContainerHighLightMediumContrast = Color(0xFFD9DED8)
 val surfaceContainerHighestLightMediumContrast = Color(0xFFCDD3CD)
 
+// ───────────────────────────────────────────────────────────────
+//  ③ 浅色 · 高对比度  LIGHT HIGH-CONTRAST（导出包附带，主题未启用）
+// ───────────────────────────────────────────────────────────────
 val primaryLightHighContrast = Color(0xFF003321)
 val onPrimaryLightHighContrast = Color(0xFFFFFFFF)
 val primaryContainerLightHighContrast = Color(0xFF005439)
@@ -123,6 +133,9 @@ val surfaceContainerLightHighContrast = Color(0xFFDEE4DE)
 val surfaceContainerHighLightHighContrast = Color(0xFFD0D6D0)
 val surfaceContainerHighestLightHighContrast = Color(0xFFC2C8C2)
 
+// ───────────────────────────────────────────────────────────────
+//  ④ 深色 · 默认方案  DARK — used when the system is in dark mode
+// ───────────────────────────────────────────────────────────────
 val primaryDark = Color(0xFF8ED5B1)
 val onPrimaryDark = Color(0xFF003825)
 val primaryContainerDark = Color(0xFF005237)
@@ -159,6 +172,9 @@ val surfaceContainerDark = Color(0xFF1B211D)
 val surfaceContainerHighDark = Color(0xFF262B28)
 val surfaceContainerHighestDark = Color(0xFF303632)
 
+// ───────────────────────────────────────────────────────────────
+//  ⑤ 深色 · 中对比度  DARK MEDIUM-CONTRAST（导出包附带，主题未启用）
+// ───────────────────────────────────────────────────────────────
 val primaryDarkMediumContrast = Color(0xFFA3ECC6)
 val onPrimaryDarkMediumContrast = Color(0xFF002C1C)
 val primaryContainerDarkMediumContrast = Color(0xFF589E7D)
@@ -195,6 +211,9 @@ val surfaceContainerDarkMediumContrast = Color(0xFF232926)
 val surfaceContainerHighDarkMediumContrast = Color(0xFF2E3430)
 val surfaceContainerHighestDarkMediumContrast = Color(0xFF393F3B)
 
+// ───────────────────────────────────────────────────────────────
+//  ⑥ 深色 · 高对比度  DARK HIGH-CONTRAST（导出包附带，主题未启用）
+// ───────────────────────────────────────────────────────────────
 val primaryDarkHighContrast = Color(0xFFBAFFDA)
 val onPrimaryDarkHighContrast = Color(0xFF000000)
 val primaryContainerDarkHighContrast = Color(0xFF8AD1AD)

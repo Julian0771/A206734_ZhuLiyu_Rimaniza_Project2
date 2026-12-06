@@ -56,12 +56,15 @@ import androidx.navigation.navArgument
 
 import com.a206734.siramiq.R
 import com.a206734.siramiq.data.SiramIQViewModel
+import com.a206734.siramiq.ui.screens.CommunityScreen
 import com.a206734.siramiq.ui.screens.EntryDetailScreen
 import com.a206734.siramiq.ui.screens.EntryFormScreen
 import com.a206734.siramiq.ui.screens.GoalScreen
 import com.a206734.siramiq.ui.screens.HistoryScreen
 import com.a206734.siramiq.ui.screens.HomeScreen
 import com.a206734.siramiq.ui.screens.InsightsScreen
+import com.a206734.siramiq.ui.screens.LoginScreen
+import com.a206734.siramiq.ui.screens.WeatherScreen
 
 // ================================================================
 //  ■ 路由表 —— 一个 enum 把「路由字符串」和「AppBar 标题」绑在一起。
@@ -71,13 +74,18 @@ import com.a206734.siramiq.ui.screens.InsightsScreen
 //     navigation destination not found）。用 enum 拼 .route，至少
 //     起点屏和跳转目标都只写一次。
 enum class SiramIQRoute(val route: String, val title: String) {
+    // ↓ Project 1 追加的登录屏 —— 现在它是起点
+    LOGIN("login", "Sign in"),
     HOME("home", "SiramIQ"),
     HISTORY("history", "Irrigation history"),
     FORM("form", "Log watering"),
     DETAIL("detail/{entryId}", "Entry details"),
     // ↓ Project 1 新增的两屏
     INSIGHTS("insights", "Weekly insights"),
-    GOAL("goal", "Weekly goal");
+    GOAL("goal", "Weekly goal"),
+    // ↓ Project 2 新增的两屏（第 8、9 屏）
+    WEATHER("weather", "Rain advisor"),
+    COMMUNITY("community", "Community wall");
 
     companion object {
         /** 路由参数的键名 —— 定义和取值必须用同一个常量。 */
@@ -105,12 +113,16 @@ fun SiramIQApp(
     val currentRoute = backStackEntry?.destination?.route
 
     val isHome = currentRoute == SiramIQRoute.HOME.route
+    val isLogin = currentRoute == SiramIQRoute.LOGIN.route
     val title = when (currentRoute) {
+        SiramIQRoute.LOGIN.route -> SiramIQRoute.LOGIN.title
         SiramIQRoute.HISTORY.route -> SiramIQRoute.HISTORY.title
         SiramIQRoute.FORM.route -> SiramIQRoute.FORM.title
         SiramIQRoute.DETAIL.route -> SiramIQRoute.DETAIL.title
         SiramIQRoute.INSIGHTS.route -> SiramIQRoute.INSIGHTS.title
         SiramIQRoute.GOAL.route -> SiramIQRoute.GOAL.title
+        SiramIQRoute.WEATHER.route -> SiramIQRoute.WEATHER.title
+        SiramIQRoute.COMMUNITY.route -> SiramIQRoute.COMMUNITY.title
         else -> SiramIQRoute.HOME.title
     }
 
@@ -119,7 +131,7 @@ fun SiramIQApp(
         topBar = {
             SiramIQTopBar(
                 title = title,
-                showBack = !isHome,          // ⭐ 起点屏不显示返回箭头。
+                showBack = !isHome && !isLogin,   // ⭐ 登录屏和首页都不显示返回箭头。
                 onBack = { navController.navigateUp() }
             )
         }
@@ -128,9 +140,24 @@ fun SiramIQApp(
         // ⭐⭐ 导航的核心：NavHost。route 切换 = 换掉里面显示的 Composable。
         NavHost(
             navController = navController,
-            startDestination = SiramIQRoute.HOME.route,
+            // ⭐ 起点改成登录屏：没登录就看不到首页。
+            startDestination = SiramIQRoute.LOGIN.route,
             modifier = Modifier.fillMaxSize().padding(innerPadding)
         ) {
+
+            // ---------- 屏 0：登录（Project 1 追加） ----------
+            composable(route = SiramIQRoute.LOGIN.route) {
+                LoginScreen(
+                    viewModel = viewModel,
+                    onLoggedIn = {
+                        // 登录成功：跳到首页，并把登录页从返回栈摘掉，
+                        // 否则按返回键会退回登录页。
+                        navController.navigate(SiramIQRoute.HOME.route) {
+                            popUpTo(SiramIQRoute.LOGIN.route) { inclusive = true }
+                        }
+                    }
+                )
+            }
 
             // ---------- 屏 1：首页 / 概览 ----------
             composable(route = SiramIQRoute.HOME.route) {
@@ -140,7 +167,17 @@ fun SiramIQApp(
                     onOpenHistory = { navController.navigate(SiramIQRoute.HISTORY.route) },
                     onOpenInsights = { navController.navigate(SiramIQRoute.INSIGHTS.route) },
                     onOpenGoal = { navController.navigate(SiramIQRoute.GOAL.route) },
-                    onEntryClick = { id -> navController.navigate(SiramIQRoute.detailRoute(id)) }
+                    onOpenWeather = { navController.navigate(SiramIQRoute.WEATHER.route) },
+                    onOpenCommunity = { navController.navigate(SiramIQRoute.COMMUNITY.route) },
+                    onEntryClick = { id -> navController.navigate(SiramIQRoute.detailRoute(id)) },
+                    onSignOut = {
+                        // 退出登录：清状态，回登录页，并把整个返回栈清空，
+                        // 避免返回键回到已退出的首页。
+                        viewModel.logout()
+                        navController.navigate(SiramIQRoute.LOGIN.route) {
+                            popUpTo(navController.graph.id) { inclusive = true }
+                        }
+                    }
                 )
             }
 
@@ -208,6 +245,20 @@ fun SiramIQApp(
                     viewModel = viewModel,
                     onBackHome = { navController.popBackStack() }
                 )
+            }
+
+            // ---------- 屏 7：降雨建议（Project 2 新增 · GPS + REST API） ----------
+            composable(route = SiramIQRoute.WEATHER.route) {
+                WeatherScreen(
+                    viewModel = viewModel,
+                    onLogWatering = { navController.navigate(SiramIQRoute.FORM.route) },
+                    onOpenCommunity = { navController.navigate(SiramIQRoute.COMMUNITY.route) }
+                )
+            }
+
+            // ---------- 屏 8：社区水源墙（Project 2 新增 · Firestore） ----------
+            composable(route = SiramIQRoute.COMMUNITY.route) {
+                CommunityScreen(viewModel = viewModel)
             }
         }
     }

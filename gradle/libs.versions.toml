@@ -8,9 +8,25 @@ lifecycleRuntimeKtx = "2.6.1"
 activityCompose = "1.8.0"
 kotlin = "2.2.10"
 composeBom = "2026.02.01"
-# Lab 4 新增：导航 + ViewModel 的官方库
+# Lab 4：导航 + ViewModel
 navigationCompose = "2.9.8"
 lifecycleViewmodelCompose = "2.9.4"
+
+# ===== Project 2 新增 =====
+# 支柱 1：Room + KSP（与 Lab 5 同一套版本，已验证可编译）
+room = "2.8.5"
+ksp = "2.2.10-2.0.2"
+lifecycleRuntimeCompose = "2.9.4"
+# 协程：把 Room / Firestore / 定位的异步结果接进 ViewModel
+coroutines = "1.10.2"
+# 支柱 2：Retrofit 访问 Open-Meteo 公开 REST API
+retrofit = "2.11.0"
+okhttp = "4.12.0"
+# 支柱 3：Firebase Firestore（社区共享数据）
+firebaseBom = "35.2.0"
+googleServices = "4.6.0"
+# 支柱 4：GPS 定位（FusedLocationProvider）
+playServicesLocation = "21.4.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -28,13 +44,33 @@ androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "u
 androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
 androidx-compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
-# Lab 4 新增两条 —— 少一条都跑不起来
-#  navigation-compose          : NavHost / NavController / composable()
-#  lifecycle-viewmodel-compose : 让 Composable 里能直接写 viewModel()
 androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
 androidx-lifecycle-viewmodel-compose = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "lifecycleViewmodelCompose" }
+
+# ---- Project 2：Room ----
+androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
+androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
+androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+androidx-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycleRuntimeCompose" }
+
+# ---- Project 2：协程 ----
+kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
+kotlinx-coroutines-play-services = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-play-services", version.ref = "coroutines" }
+
+# ---- Project 2：Retrofit（支柱 2）----
+retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
+retrofit-converter-gson = { group = "com.squareup.retrofit2", name = "converter-gson", version.ref = "retrofit" }
+okhttp-logging-interceptor = { group = "com.squareup.okhttp3", name = "logging-interceptor", version.ref = "okhttp" }
+
+# ---- Project 2：Firebase（支柱 3）----
+firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
+firebase-firestore = { group = "com.google.firebase", name = "firebase-firestore" }
+
+# ---- Project 2：GPS（支柱 4）----
+play-services-location = { group = "com.google.android.gms", name = "play-services-location", version.ref = "playServicesLocation" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
-
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }

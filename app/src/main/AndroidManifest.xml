@@ -1,6 +1,12 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Project 2 · 支柱 2：访问 Open-Meteo 的 HTTPS 接口 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Project 2 · 支柱 4：GPS。COARSE 兜底，FINE 才拿得到米级坐标 -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <application
         android:allowBackup="true"

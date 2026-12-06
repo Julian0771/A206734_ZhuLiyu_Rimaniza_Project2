@@ -74,6 +74,8 @@ fun EntryFormScreen(
             )
 
             // ---------- 地块选择 ----------
+            // 三个可点卡片，选中项由 viewModel.draftPlot 决定；
+            // 点一下调用 setPlot()，改的是 ViewModel 里的草稿，不是本屏的局部 state。
             Text(
                 text = "PLOT",
                 style = MaterialTheme.typography.labelMedium,
@@ -90,6 +92,13 @@ fun EntryFormScreen(
             }
 
             // ---------- 水量 ----------
+            // ⭐ 三个细节都写在参数里：
+            //    · value 读 draftAmount、onValueChange 调 viewModel::setAmount
+            //      —— 输入框是「受控」的，真实值在 ViewModel，不在 TextField 内部。
+            //    · keyboardType = Number 只弹数字键盘，但用户仍可能粘贴怪字符，
+            //      所以 setAmount() 里还有一次 isDigit 过滤兜底。
+            //    · isError 直接看 draftError 是否为 null —— 错误提示和输入框描边
+            //      由同一个 state 驱动，不会出现「红了但没文字」。
             OutlinedTextField(
                 value = viewModel.draftAmount,
                 onValueChange = viewModel::setAmount,
@@ -105,6 +114,7 @@ fun EntryFormScreen(
             )
 
             // ---------- 备注 ----------
+            // 可选字段：允许空着提交，存的时候会写成 "No note"（见 saveDraft）。
             OutlinedTextField(
                 value = viewModel.draftNote,
                 onValueChange = viewModel::setNote,
@@ -117,6 +127,56 @@ fun EntryFormScreen(
                     .padding(top = 12.dp)
             )
 
+            // ---------- Project 2 · 位置戳（支柱 4 · GPS） ----------
+            // 默认不盖戳：定位失败不该挡住「记一笔」这件正事。
+            // 盖了的话，这条记录会带着坐标进 Room，详情屏和 VSR 里都能指出来。
+            val taggedLat = viewModel.draftLatitude
+            val taggedLon = viewModel.draftLongitude
+            ElevatedCard(
+                shape = MaterialTheme.shapes.medium,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 12.dp)
+            ) {
+                Row(modifier = Modifier.padding(14.dp)) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "GPS LOCATION STAMP",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Text(
+                            text = if (taggedLat != null && taggedLon != null) {
+                                String.format("%.4f, %.4f", taggedLat, taggedLon)
+                            } else {
+                                "Not tagged yet"
+                            },
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.padding(top = 4.dp)
+                        )
+                    }
+                    if (taggedLat != null && taggedLon != null) {
+                        TextButton(onClick = { viewModel.clearDraftLocation() }) {
+                            Text("Clear", style = MaterialTheme.typography.labelLarge)
+                        }
+                    } else {
+                        Button(
+                            onClick = { viewModel.tagDraftWithLocation() },
+                            enabled = !viewModel.draftLocating,
+                            shape = MaterialTheme.shapes.small
+                        ) {
+                            Text(
+                                text = if (viewModel.draftLocating) "Locating…" else "Tag",
+                                style = MaterialTheme.typography.labelLarge
+                            )
+                        }
+                    }
+                }
+            }
+
+            // 校验错误只在这一行出现：draftError 不为 null 才画，
+            // 成功保存或被 setAmount/setPlot 清掉后，这一整段直接从组合里消失。
             if (viewModel.draftError != null) {
                 Text(
                     text = viewModel.draftError.orEmpty(),
@@ -127,6 +187,9 @@ fun EntryFormScreen(
             }
 
             // ---------- 动作 ----------
+            // Save：saveDraft() 返回新记录的 id（失败返回 null），
+            //       拿到 id 才跳详情 —— 校验没过就停在原地看错误文字。
+            // Cancel：resetDraft() 清草稿再回上一屏，避免下次进来还留着旧输入。
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -156,6 +219,8 @@ fun EntryFormScreen(
             }
 
             // ---------- 说明卡 ----------
+            // 一张纯展示的卡片，告诉讲师/观看者：这三个输入的真实归属在 ViewModel。
+            // 它不参与逻辑，删掉也不影响功能；留着是给现场讲解当「指路牌」。
             ElevatedCard(
                 modifier = Modifier
                     .fillMaxWidth()

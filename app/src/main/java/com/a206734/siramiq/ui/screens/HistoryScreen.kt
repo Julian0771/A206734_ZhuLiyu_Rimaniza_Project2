@@ -1,4 +1,4 @@
-﻿package com.a206734.siramiq.ui.screens
+package com.a206734.siramiq.ui.screens
 
 // ╔══════════════════════════════════════════════════════════════╗
 //  屏 2 / 6 —— HISTORY（历史列表）
@@ -44,6 +44,8 @@ fun HistoryScreen(
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp)) {
 
+            // 顶部一行小字：条数 + 本周总量。两个数都直接读 ViewModel，
+            // 所以在表单屏记一笔，退回这里数字已经变了。
             Text(
                 text = "${viewModel.entryCount} entries · ${viewModel.weekTotalLitresText} L this week",
                 style = MaterialTheme.typography.bodyMedium,
@@ -51,6 +53,9 @@ fun HistoryScreen(
                 modifier = Modifier.padding(top = 16.dp, bottom = 12.dp)
             )
 
+            // ⭐ LazyColumn = 只渲染屏幕内的行（相当于 Android 的 RecyclerView）。
+            //    items(..., key = { it.id }) 的 key 很重要：删除中间一条时，
+            //    Compose 靠 key 知道「哪一行被移走了」，不会把后面的内容错位刷新。
             LazyColumn(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
                 modifier = Modifier.fillMaxSize()
@@ -63,7 +68,11 @@ fun HistoryScreen(
     }
 }
 
-/** ▫ 列表里的一行 —— 左侧圆点、中间两行文字、右侧水量。 */
+/**
+ * ▫ 列表里的一行 —— 左侧圆点、中间两行文字（地块名 + 时间/备注）、右侧水量。
+ * ▫ Card(onClick=...) 整行可点：点进去传的是 entry.id，不是 entry 对象本身，
+ *   详情屏再用 id 回 ViewModel 查 —— 这是路由参数的标准做法。
+ */
 @Composable
 private fun EntryRow(entry: IrrigationEntry, onClick: () -> Unit) {
     Card(

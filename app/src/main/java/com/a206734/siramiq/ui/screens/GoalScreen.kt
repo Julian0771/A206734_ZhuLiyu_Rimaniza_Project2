@@ -71,6 +71,9 @@ fun GoalScreen(
             )
 
             // ---------- 当前目标 ----------
+            // 展示当前值 + 本周已浇量 + 达成百分比。
+            // 三个数都从 ViewModel 的派生值读：goalText / weekTotalLitresText / goalPercent，
+            // 所以选完新档位不用手动刷新，这一块自己重绘。
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = MaterialTheme.shapes.extraLarge,
@@ -107,6 +110,8 @@ fun GoalScreen(
             }
 
             // ---------- 档位 ----------
+            // 四档固定目标，点一下调 setGoal() —— 这是全 App 里唯一
+            // 写「目标」这个共享状态的地方。
             Text(
                 text = "PICK A TARGET",
                 style = MaterialTheme.typography.labelMedium,
@@ -125,6 +130,7 @@ fun GoalScreen(
             }
 
             // ---------- 说明：这份 state 住在哪 ----------
+            // 和表单屏的说明卡同一种做法：纯讲解用，不参与业务逻辑。
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -157,6 +163,8 @@ fun GoalScreen(
                 }
             }
 
+            // Done 只是返回上一屏（点击已通过 setGoal() 立即生效，
+            // 不需要「保存」按钮 —— 这也是一种设计选择，讲的时候可以提）。
             Button(
                 onClick = onBackHome,
                 shape = MaterialTheme.shapes.small,
