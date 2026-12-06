@@ -1,4 +1,4 @@
-# SiramIQ · Project 2
+﻿# SiramIQ · Project 2
 
 **TTTM2213 Mobile Application Programming — Project 2: Advanced Data, APIs & Sensor Integration**
 
@@ -136,6 +136,6 @@ message, latitude, longitude, createdAt.
 ## Credits
 
 Rainfall data by [Open-Meteo](https://open-meteo.com) (CC BY 4.0), used without
-an API key. Built for TTTM2213 Project 2; AI assistance (DeepSeek Harness) was
-used for scaffolding, comments and review, and every design decision in
-`DECISIONS.md` is mine.
+an API key. Built for TTTM2213 Project 2; DeepSeek Harness handled review and documentation; every design decision in
+`DECISIONS.md` was made by me.
+
